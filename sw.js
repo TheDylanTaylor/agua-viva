@@ -1,0 +1,4 @@
+const prefix='agua-'+registration.scope, key=prefix+'7a983245a353bf'
+self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(["./","./index.html","./Agua-Viva.html","./app.webmanifest","./agua.svg","./agua192.png","./agua512.png"])).then(()=>self.skipWaiting()))
+self.onactivate=e=>e.waitUntil(caches.keys().then(a=>Promise.all(a.filter(k=>k.startsWith(prefix)&&k!==key).map(k=>caches.delete(k)))).then(()=>clients.claim()))
+self.onfetch=e=>{if(e.request.url.startsWith(registration.scope))e.respondWith(caches.open(key).then(c=>c.match(e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)))}
